@@ -99,9 +99,23 @@ public class CompresionNoSoportada extends CompresionArchivo {
     }
 }
 ~~~
+***
+- Construir el contexto que este caso sera la clase Archivo, la cual mediante agregación hace referencia a la estrategia(Clase abstracta CompresionArchivo). En este caso es el constructor es quien le llega un tipo de compresion especifca por medio de la interfaz (clase abstracta), es decir ahi se construira un objeto de una estrategia concreta, y la enviara a comprimir dependiendo del objeto que le llegue (Video, Audio, Imagen, o no soportado)
+Contexto **_Archivo_**
+~~~
+public class Archivo {
+    private CompresionArchivo compresionArchivo;
+    public Archivo(CompresionArchivo compresionArchivo) {
+        super();
+        this.compresionArchivo = compresionArchivo;
+    }
+    public String comprimirArchivo() {  
+        return compresionArchivo.comprimirArchivo();
+    }
+}
+~~~
 
-
-
+**2.** Pruebas.
 
 
 
